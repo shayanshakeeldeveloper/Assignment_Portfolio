@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If & Else Operators Assignment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+
+        background: linear-gradient(135deg, #050816, #111827);
+
+        min-height: 100vh;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        padding: 40px;
+
+        color: white;
+
+    }
+
+    .container {
+
+        width: 100%;
+        max-width: 900px;
+
+        background: rgba(255, 255, 255, .06);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        backdrop-filter: blur(20px);
+
+        border-radius: 30px;
+
+        padding: 50px;
+
+        box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+
+    }
+
+    .icon {
+
+        width: 90px;
+        height: 90px;
+
+        margin: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 50%;
+
+        font-size: 40px;
+
+        background: linear-gradient(135deg, #2563eb, #8b5cf6);
+
+        margin-bottom: 25px;
+
+    }
+
+    h1 {
+
+        text-align: center;
+
+        font-size: 40px;
+
+        margin-bottom: 15px;
+
+    }
+
+    .subtitle {
+
+        text-align: center;
+
+        color: #94a3b8;
+
+        margin-bottom: 40px;
+
+        line-height: 1.8;
+
+    }
+
+    .challenge {
+
+        background: rgba(255, 255, 255, .05);
+
+        border-left: 5px solid #3b82f6;
+
+        padding: 25px;
+
+        margin-bottom: 20px;
+
+        border-radius: 15px;
+
+        transition: .35s;
+
+    }
+
+    .challenge:hover {
+
+        transform: translateY(-6px);
+
+        border-left-color: #8b5cf6;
+
+    }
+
+    .challenge h2 {
+
+        font-size: 22px;
+
+        margin-bottom: 12px;
+
+        color: #60a5fa;
+
+    }
+
+    .challenge p {
+
+        color: #cbd5e1;
+
+        line-height: 1.8;
+
+    }
+
+    .footer {
+
+        margin-top: 35px;
+
+        text-align: center;
+
+        color: #94a3b8;
+
+    }
+</style>
+
+<body>
+    <div class="container">
+
+        <div class="icon">
+            <i class="ri-git-branch-line"></i>
+        </div>
+
+        <h1>If & Else Operators</h1>
+
+        <p class="subtitle">
+
+            This assignment demonstrates the use of comparison,
+            logical and equality operators in JavaScript through
+            multiple real-life challenge exercises.
+
+        </p>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 1</h2>
+
+            <p>
+
+                Student marks, attendance,
+                comparison operators,
+                logical AND (&&),
+                logical OR (||),
+                and equality checks.
+
+            </p>
+
+        </div>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 2</h2>
+
+            <p>
+
+                Shopping cart,
+                minimum order,
+                wallet balance,
+                premium membership,
+                and purchase validation.
+
+            </p>
+
+        </div>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 3</h2>
+
+            <p>
+
+                Game player level,
+                coins,
+                premium pass,
+                logical conditions,
+                and unlock checks.
+
+            </p>
+
+        </div>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 4</h2>
+
+            <p>
+
+                ATM withdrawal,
+                PIN verification,
+                daily limits,
+                and account balance validation.
+
+            </p>
+
+        </div>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 5</h2>
+
+            <p>
+
+                Age verification,
+                event registration,
+                VIP invite,
+                participant limits,
+                and admission conditions.
+
+            </p>
+
+        </div>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 6</h2>
+
+            <p>
+
+                Job eligibility,
+                experience,
+                degree completion,
+                and referral conditions.
+
+            </p>
+
+        </div>
+
+        <div class="challenge">
+
+            <h2>Mixed Challenge 7</h2>
+
+            <p>
+
+                Admission test,
+                required score,
+                document verification,
+                sports quota,
+                and eligibility checks.
+
+            </p>
+
+        </div>
+
+        <div class="footer">
+
+            ✔ Open the browser Console (F12) to view all outputs.
+
+        </div>
+
+    </div>
+</body>
+<script>
+    // Mixed Challenge 1:
+    let obtainedMarks = 72
+    let passingMarks = 40
+    let attendance = 85
+    let requiredAttendance = 75
+    // 1
+    console.log(obtainedMarks > passingMarks)
+    // 2
+    console.log(attendance > requiredAttendance)
+    // 3
+    console.log(obtainedMarks > passingMarks && attendance > requiredAttendance)
+    // 4
+    console.log(obtainedMarks > 70 || attendance > 90)
+    // 5
+    console.log(attendance > requiredAttendance)
+    // 6
+    console.log(obtainedMarks === passingMarks)
+
+    // Mixed Challenge 2:
+    let cartTotal = 5500
+    let minimumOrder = 3000
+    let walletBalance = 4000
+    let premiumMember = true
+    // 1
+    console.log(cartTotal > minimumOrder)
+    // 2
+    console.log(walletBalance > cartTotal)
+    // 3
+    console.log(cartTotal > minimumOrder && walletBalance > cartTotal)
+    // 4
+    console.log(premiumMember || cartTotal > 5000)
+    // 5
+    console.log(walletBalance > cartTotal)
+    // 6
+    console.log(premiumMember === true)
+
+    // Mixed Challenge 3:
+    let playerLevel = 18
+    let requiredLevel = 15
+    let coins = 1800
+    let requiredCoins = 2000
+    let premiumPass = true
+    // 1
+    console.log(playerLevel > requiredLevel)
+    // 2
+    console.log(coins > requiredCoins)
+    // 3
+    console.log(playerLevel > requiredLevel && coins > requiredCoins)
+    // 4
+    console.log(premiumPass || playerLevel > 20)
+    // 5
+    console.log(requiredCoins > coins)
+    // 6
+    console.log(premiumPass !== false)
+
+    // Mixed Challenge 4:
+    let accountBalance = 50000
+    let withdrawalAmount = 15000
+    let pinVerified = true
+    let dailyLimit = 20000
+    // 1
+    console.log(withdrawalAmount < dailyLimit)
+    // 2
+    console.log(accountBalance > withdrawalAmount)
+    // 3
+    console.log(pinVerified && accountBalance > withdrawalAmount)
+    // 4
+    console.log(accountBalance > 100000 || pinVerified)
+    // 5
+    console.log(withdrawalAmount < dailyLimit)
+    // 6
+    console.log(pinVerified === true)
+
+    // Mixed Challenge 5:
+    let age = 19
+    let minimumAge = 18
+    let registeredParticipants = 480
+    let maximumParticipants = 500
+    let vipInvite = false
+    // 1
+    console.log(age > minimumAge)
+    // 2
+    console.log(registeredParticipants < maximumParticipants)
+    // 3
+    console.log(age > minimumAge && registeredParticipants < maximumParticipants)
+    // 4
+    console.log(vipInvite || age > 25)
+    // 5
+    console.log(registeredParticipants < maximumParticipants)
+    // 6
+    console.log(vipInvite !== true)
+
+    // Mixed Challenge 6:
+    let experience = 3
+    let requiredExperience = 2
+    let degreeCompleted = true
+    let referralAvailable = false
+    // 1
+    console.log(experience > requiredExperience)
+    // 2
+    console.log(degreeCompleted)
+    // 3
+    console.log(experience > requiredExperience && degreeCompleted)
+    // 4
+    console.log(degreeCompleted || referralAvailable)
+    // 5
+    console.log(experience > requiredExperience)
+    // 6
+    console.log(referralAvailable === true)
+
+    // Mixed Challenge 7:
+    let testScore = 82
+    let requiredScore = 75
+    let documentsSubmitted = true
+    let sportsQuota = false
+    // 1
+    console.log(testScore > requiredScore)
+    // 2
+    console.log(documentsSubmitted)
+    // 3
+    console.log(testScore > requiredScore && documentsSubmitted)
+    // 4
+    console.log(sportsQuota || testScore > 90)
+    // 5
+    console.log(testScore > requiredScore)
+    // 6
+    console.log(sportsQuota === false)
+</script>
+
+</html>

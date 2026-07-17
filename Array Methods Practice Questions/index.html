@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Array Questions</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Poppins, Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b, #312e81);
+        color: white;
+        padding: 50px 20px;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 40px;
+    }
+
+    .container>p {
+        text-align: center;
+        color: #cbd5e1;
+        margin-bottom: 40px;
+    }
+
+    .question {
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, .25);
+        transition: .3s;
+    }
+
+    .question:hover {
+        transform: translateY(-5px);
+    }
+
+    .question h2 {
+        color: #60a5fa;
+        margin-bottom: 18px;
+        font-size: 24px;
+    }
+
+    .question h3 {
+        color: #facc15;
+        margin: 20px 0 10px;
+    }
+
+    .question ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .question li {
+        padding: 10px 15px;
+        margin: 8px 0;
+        background: rgba(255, 255, 255, .08);
+        border-left: 4px solid #3b82f6;
+        border-radius: 10px;
+    }
+
+    b {
+        color: #facc15;
+    }
+</style>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 JavaScript Arrays Assignment</h1>
+
+        <p>
+            Practice of Push, Pop, Shift, Unshift, Slice & Splice Methods.
+        </p>
+
+        <div id="output"></div>
+
+    </div>
+
+</body>
+<script>
+
+    let output = document.getElementById("output");
+
+    // ================= Question 1 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 1</h2>
+    <ul>
+    `;
+
+    let cities = ["Karachi", "Lahore", "Islamabad", "Peshawar", "Quetta"];
+    cities.push("Multan", "Hyderabad");
+
+    for (let city of cities) {
+        output.innerHTML += city + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 2 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 2</h2>
+    <ul>
+    `;
+
+    let foods = ["Pizza", "Burger", "Biryani", "Pasta", "Fries", "Sandwich"];
+    foods.pop();
+
+    for (let food of foods) {
+        output.innerHTML += food + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 3 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 3</h2>
+    <ul>
+    `;
+
+    let colors = ["Red", "Blue", "Green", "Yellow", "Black"];
+    colors.shift();
+
+    for (let i = 0; i < colors.length; i++) {
+        output.innerHTML += colors[i] + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 4 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 4</h2>
+    <ul>
+    `;
+
+    let languages = ["JavaScript", "Python", "Java", "C++", "PHP"];
+    languages.unshift("HTML", "CSS");
+
+    for (let lang of languages) {
+        output.innerHTML += lang + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 5 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 5</h2>
+    <ul>
+    `;
+
+    let fruits = ["Apple", "Banana", "Orange", "Mango", "Grapes", "Peach", "Kiwi", "Cherry"];
+
+    let copiedFruits = fruits.slice(2, 6);
+
+    output.innerHTML += "<b>Original Array:</b><br>";
+
+    for (let fruit of fruits) {
+        output.innerHTML += fruit + "<br>";
+    }
+
+    output.innerHTML += "<br><b>Copied Array:</b><br>";
+
+    for (let fruit of copiedFruits) {
+        output.innerHTML += fruit + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 6 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 6</h2>
+    <ul>
+    `;
+
+    let animals = ["Dog", "Cat", "Cow", "Horse", "Goat", "Sheep", "Elephant"];
+
+    animals.splice(2, 0, "Lion", "Tiger");
+
+    for (let animal of animals) {
+        output.innerHTML += animal + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 7 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 7</h2>
+    <ul>
+    `;
+
+    let cars = ["Toyota", "Honda", "BMW", "Audi", "Suzuki", "Kia"];
+
+    cars.splice(2, 2);
+
+    for (let car of cars) {
+        output.innerHTML += car + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 8 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 8</h2>
+    <ul>
+    `;
+
+    let subjects = ["Math", "English", "Physics", "Chemistry", "Biology", "Urdu"];
+
+    subjects.splice(1, 1, "Computer Science");
+
+    for (let subject of subjects) {
+        output.innerHTML += subject + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 9 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 9</h2>
+    <ul>
+    `;
+
+    let students = [
+        "Ali",
+        "Hamza",
+        "Usman",
+        "Bilal",
+        "Zain",
+        "Saad",
+        "Huzaifa",
+        "Talha",
+        "Ayan",
+        "Hasan"
+    ];
+
+    students.push("Asad", "Farhan");
+
+    students.shift();
+
+    students.unshift("Ahmed");
+
+    students.pop();
+
+    for (let i = 0; i < students.length; i++) {
+        output.innerHTML += students[i] + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Question 10 =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Question 10</h2>
+    <ul>
+    `;
+
+    let mobiles = [
+        "Samsung",
+        "Oppo",
+        "Vivo",
+        "Realme",
+        "Infinix",
+        "Xiaomi",
+        "Google",
+        "Motorola"
+    ];
+
+    mobiles.push("OnePlus");
+
+    mobiles.shift();
+
+    mobiles.unshift("Apple");
+
+    let lastFour = mobiles.slice(-4);
+
+    mobiles.splice(3, 0, "Nothing");
+
+    output.innerHTML += "<b>Updated Mobile Array:</b><br>";
+
+    for (let i = 0; i < mobiles.length; i++) {
+        output.innerHTML += mobiles[i] + "<br>";
+    }
+
+    output.innerHTML += "<br><b>Last 4 Brands:</b><br>";
+
+    for (let i = 0; i < lastFour.length; i++) {
+        output.innerHTML += lastFour[i] + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+    // ================= Bonus Challenge =================
+    output.innerHTML += `
+    <div class="question">
+    <h2>Bonus Challenge</h2>
+    <ul>
+    `;
+
+    let numbers = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+    numbers.push(100, 200);
+
+    numbers.shift();
+
+    numbers.unshift(0);
+
+    let middleNumbers = numbers.slice(3, 8);
+
+    numbers.splice(3, 1, 999);
+
+    output.innerHTML += "<b>Final Array:</b><br>";
+
+    for (let i = 0; i < numbers.length; i++) {
+        output.innerHTML += numbers[i] + "<br>";
+    }
+
+    output.innerHTML += "<br><b>Copied Middle Array:</b><br>";
+
+    for (let i = 0; i < middleNumbers.length; i++) {
+        output.innerHTML += middleNumbers[i] + "<br>";
+    }
+    output.innerHTML += "</ul></div>";
+
+</script>
+
+</html>

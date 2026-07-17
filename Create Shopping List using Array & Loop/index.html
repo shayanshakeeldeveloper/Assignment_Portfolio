@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Poppins, Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b, #312e81);
+        color: white;
+    }
+
+    .container {
+        width: 520px;
+        max-width: 92%;
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 25px;
+        padding: 35px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    p {
+        text-align: center;
+        color: #cbd5e1;
+        margin-bottom: 25px;
+    }
+
+    .input-group {
+        display: flex;
+        gap: 12px;
+    }
+
+    .input-group input {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .12);
+        color: white;
+        font-size: 16px;
+    }
+
+    .input-group input::placeholder {
+        color: #cbd5e1;
+    }
+
+    #addBtn {
+        padding: 14px 22px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #2563eb, #8b5cf6);
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    #addBtn:hover {
+        transform: translateY(-3px);
+    }
+
+    #shoppingList {
+        margin-top: 30px;
+    }
+
+    .item {
+        background: rgba(255, 255, 255, .08);
+        border-left: 5px solid #3b82f6;
+        padding: 15px 18px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        font-size: 17px;
+        transition: .3s;
+    }
+
+    .item:hover {
+        transform: translateX(6px);
+        background: rgba(255, 255, 255, .12);
+    }
+
+    #totalItems {
+        margin-top: 25px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        color: #7dd3fc;
+        background: rgba(255, 255, 255, .08);
+        padding: 15px;
+        border-radius: 12px;
+    }
+</style>
+
+<body>
+
+    <div class="container">
+
+        <h1>Shopping List App</h1>
+
+        <p>Add items to your shopping list.</p>
+
+        <div class="input-group">
+
+            <input type="text" id="itemInput" placeholder="Enter new item">
+
+            <button onclick="addItem()" id="addBtn">
+                Add Item
+            </button>
+
+        </div>
+
+        <div id="shoppingList"></div>
+
+        <div id="totalItems"></div>
+
+    </div>
+
+</body>
+
+<script>
+    // Shopping items array
+    let shoppingItems = ["Milk", "Bread", "Eggs", "Rice", "Sugar"];
+
+    // Function to display shopping list
+    function displayList() {
+
+        let list = "";
+
+        for (let i = 0; i < shoppingItems.length; i++) {
+
+            list += `
+            <div class="item">
+                🛍️ ${i + 1}. ${shoppingItems[i]}
+            </div>
+        `;
+
+        }
+
+        document.getElementById("shoppingList").innerHTML = list;
+
+        document.getElementById("totalItems").innerHTML =
+            `📦 Total Items : ${shoppingItems.length}`;
+
+    }
+
+    // Function to add new item
+    function addItem() {
+
+        let input = document.getElementById("itemInput");
+
+        let newItem = input.value.trim();
+
+        if (newItem === "") {
+
+            alert("Please enter an item.");
+
+            return;
+
+        }
+
+        shoppingItems.push(newItem);
+
+        displayList();
+
+        input.value = "";
+
+        input.focus();
+
+    }
+
+    // Show list when page loads
+    displayList();
+</script>
+
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light Bulb Status</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #050816, #111827);
+
+        padding: 30px;
+
+        color: white;
+
+    }
+
+    .container {
+
+        width: 100%;
+        max-width: 430px;
+
+        background: rgba(255, 255, 255, .06);
+
+        backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        border-radius: 30px;
+
+        padding: 45px;
+
+        text-align: center;
+
+        box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+
+    }
+
+    .icon {
+
+        width: 120px;
+        height: 120px;
+
+        margin: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, .08);
+
+        font-size: 65px;
+
+        color: #6b7280;
+
+        transition: .4s;
+
+    }
+
+    .icon.on {
+
+        background: rgba(250, 204, 21, .18);
+
+        color: #facc15;
+
+        box-shadow: 0 0 35px rgba(250, 204, 21, .6);
+
+    }
+
+    h1 {
+
+        font-size: 34px;
+
+        margin: 25px 0 12px;
+
+    }
+
+    p {
+
+        color: #94a3b8;
+
+        margin-bottom: 30px;
+
+    }
+
+    #status {
+
+        font-size: 26px;
+
+        margin-bottom: 35px;
+
+        font-weight: 600;
+
+    }
+
+    .buttons {
+
+        display: flex;
+
+        gap: 15px;
+
+    }
+
+    button {
+
+        flex: 1;
+
+        padding: 15px;
+
+        border: none;
+
+        border-radius: 15px;
+
+        cursor: pointer;
+
+        font-size: 16px;
+
+        font-weight: 600;
+
+        color: white;
+
+        transition: .35s;
+
+    }
+
+    #on {
+
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+
+    }
+
+    #off {
+
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+
+    }
+
+    button:hover {
+
+        transform: translateY(-5px);
+
+    }
+</style>
+
+<body>
+    <div class="container">
+
+        <div class="icon" id="bulb">
+
+            <i class="ri-lightbulb-line"></i>
+
+        </div>
+
+        <h1>Light Bulb Controller</h1>
+
+        <p>
+
+            Control the bulb using JavaScript Event Listeners.
+
+        </p>
+
+        <h2 id="status">
+
+            Bulb is OFF
+
+        </h2>
+
+        <div class="buttons">
+
+            <button id="on">
+
+                <i class="ri-flashlight-fill"></i>
+
+                Turn ON
+
+            </button>
+
+            <button id="off">
+
+                <i class="ri-close-circle-fill"></i>
+
+                Turn OFF
+
+            </button>
+
+        </div>
+
+    </div>
+</body>
+<script>
+    let statusH1 = document.querySelector("#status");
+    let bulb = document.querySelector("#bulb");
+
+    let onBtn = document.querySelector("#on");
+    let offBtn = document.querySelector("#off");
+
+    function turnOn() {
+
+        statusH1.innerHTML = "Bulb is ON";
+
+        statusH1.style.color = "#facc15";
+
+        bulb.classList.add("on");
+
+        bulb.innerHTML = `<i class="ri-lightbulb-fill"></i>`;
+
+    }
+
+    function turnOff() {
+
+        statusH1.innerHTML = "Bulb is OFF";
+
+        statusH1.style.color = "#ffffff";
+
+        bulb.classList.remove("on");
+
+        bulb.innerHTML = `<i class="ri-lightbulb-line"></i>`;
+
+    }
+
+    onBtn.addEventListener("click", turnOn);
+
+    offBtn.addEventListener("click", turnOff);
+</script>
+
+</html>

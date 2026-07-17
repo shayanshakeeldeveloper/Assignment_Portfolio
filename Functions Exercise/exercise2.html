@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #050816, #111827);
+
+        padding: 30px;
+
+        color: white;
+
+    }
+
+    .container {
+
+        width: 100%;
+        max-width: 430px;
+
+        background: rgba(255, 255, 255, .06);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        backdrop-filter: blur(20px);
+
+        border-radius: 30px;
+
+        padding: 45px;
+
+        text-align: center;
+
+        box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+
+    }
+
+    .icon {
+
+        width: 90px;
+        height: 90px;
+
+        margin: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #2563eb, #8b5cf6);
+
+        font-size: 40px;
+
+        margin-bottom: 25px;
+
+    }
+
+    h1 {
+
+        font-size: 34px;
+
+        margin-bottom: 12px;
+
+    }
+
+    .subtitle {
+
+        color: #94a3b8;
+
+        line-height: 1.8;
+
+        margin-bottom: 35px;
+
+    }
+
+    .age-circle {
+
+        width: 170px;
+        height: 170px;
+
+        margin: auto;
+
+        border-radius: 50%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #2563eb, #8b5cf6);
+
+        font-size: 55px;
+
+        font-weight: 700;
+
+        box-shadow: 0 15px 35px rgba(37, 99, 235, .35);
+
+    }
+
+    .buttons {
+
+        display: flex;
+
+        gap: 15px;
+
+        margin-top: 35px;
+
+    }
+
+    button {
+
+        flex: 1;
+
+        padding: 15px;
+
+        border: none;
+
+        border-radius: 15px;
+
+        font-size: 16px;
+
+        font-weight: 600;
+
+        cursor: pointer;
+
+        color: white;
+
+        transition: .35s;
+
+    }
+
+    #birthday {
+
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+
+    }
+
+    #back {
+
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+
+    }
+
+    button:hover {
+
+        transform: translateY(-5px);
+
+    }
+</style>
+
+<body>
+    <div class="container">
+
+        <div class="icon">
+            <i class="ri-cake-3-fill"></i>
+        </div>
+
+        <h1>Age Counter</h1>
+
+        <p class="subtitle">
+
+            Celebrate birthdays or go back in time using JavaScript Event Listeners.
+
+        </p>
+
+        <div class="age-circle">
+
+            <span id="age">18</span>
+
+        </div>
+
+        <div class="buttons">
+
+            <button id="birthday">
+
+                <i class="ri-cake-2-line"></i>
+
+                Birthday 🎉
+
+            </button>
+
+            <button id="back">
+
+                <i class="ri-arrow-go-back-line"></i>
+
+                -1 Year
+
+            </button>
+
+        </div>
+
+    </div>
+</body>
+<script>
+    let ageH1 = document.querySelector("#age");
+    let birthdayBtn = document.querySelector("#birthday");
+    let backBtn = document.querySelector("#back");
+
+    let age = Number(ageH1.innerHTML);
+
+    function updateAge() {
+        ageH1.innerHTML = age;
+    }
+
+    birthdayBtn.addEventListener("click", () => {
+        age++;
+        updateAge();
+    });
+
+    backBtn.addEventListener("click", () => {
+        if (age > 0) {
+            age--;
+            updateAge();
+        }
+    });
+</script>
+
+</html>

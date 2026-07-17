@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: linear-gradient(135deg, #050816, #111827);
+
+        padding: 30px;
+
+        color: white;
+
+    }
+
+    .container {
+
+        width: 100%;
+        max-width: 420px;
+
+        background: rgba(255, 255, 255, .06);
+
+        backdrop-filter: blur(20px);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        border-radius: 30px;
+
+        padding: 40px;
+
+        text-align: center;
+
+        box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+
+    }
+
+    .icon {
+
+        width: 90px;
+        height: 90px;
+
+        margin: auto;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 50%;
+
+        background: linear-gradient(135deg, #2563eb, #8b5cf6);
+
+        font-size: 40px;
+
+        margin-bottom: 25px;
+
+    }
+
+    h1 {
+
+        font-size: 34px;
+
+        margin-bottom: 10px;
+
+    }
+
+    .subtitle {
+
+        color: #94a3b8;
+
+        margin-bottom: 35px;
+
+    }
+
+    .score {
+
+        width: 170px;
+        height: 170px;
+
+        margin: 25px auto;
+
+        border-radius: 50%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        font-size: 52px;
+        font-weight: 700;
+
+        background: linear-gradient(135deg, #2563eb, #8b5cf6);
+
+        box-shadow: 0 15px 35px rgba(37, 99, 235, .35);
+
+    }
+
+    .buttons {
+
+        display: flex;
+
+        gap: 15px;
+
+        margin-top: 30px;
+
+    }
+
+    button {
+
+        flex: 1;
+
+        padding: 15px;
+
+        border: none;
+
+        border-radius: 15px;
+
+        cursor: pointer;
+
+        font-size: 16px;
+
+        font-weight: 600;
+
+        color: white;
+
+        transition: .35s;
+
+    }
+
+    #add {
+
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+
+    }
+
+    #deduct {
+
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+
+    }
+
+    button:hover {
+
+        transform: translateY(-5px);
+
+    }
+</style>
+
+<body>
+    <div class="container">
+
+        <div class="icon">
+            <i class="ri-graduation-cap-fill"></i>
+        </div>
+
+        <h1>Student Marks Counter</h1>
+
+        <p class="subtitle">
+
+            Increase or decrease student marks using JavaScript Event Listeners.
+
+        </p>
+
+        <div class="score">
+
+            <span id="marks">50</span>
+
+        </div>
+
+        <div class="buttons">
+
+            <button id="add">
+
+                <i></i>
+
+                Add +5
+
+            </button>
+
+            <button id="deduct">
+
+                <i></i>
+
+                Deduct -5
+
+            </button>
+
+        </div>
+
+    </div>
+</body>
+<script>
+    let marksH1 = document.querySelector("#marks");
+    let addBtn = document.querySelector("#add");
+    let deductBtn = document.querySelector("#deduct");
+
+    let marks = Number(marksH1.innerHTML);
+
+    function updateMarks() {
+        marksH1.innerHTML = marks;
+    }
+
+    addBtn.addEventListener("click", () => {
+        if (marks < 100) {
+            marks += 5;
+            updateMarks();
+        }
+    });
+
+    deductBtn.addEventListener("click", () => {
+        if (marks > 0) {
+            marks -= 5;
+            updateMarks();
+        }
+    });
+</script>
+
+</html>

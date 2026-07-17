@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remaining Time Calculator</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 25px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 470px;
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 22px;
+        padding: 35px;
+        text-align: center;
+        color: white;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, .35);
+    }
+
+    h1 {
+        font-size: 30px;
+        margin-bottom: 25px;
+        color: #fff;
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .15);
+        color: white;
+        margin-bottom: 20px;
+    }
+
+    input::placeholder {
+        color: #d1d5db;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: #3b82f6;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    button:hover {
+        background: #2563eb;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, .45);
+    }
+
+    .result {
+        margin-top: 30px;
+    }
+
+    .result p {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, .12);
+        padding: 15px 18px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        font-size: 18px;
+    }
+
+    .result span {
+        font-size: 24px;
+        font-weight: bold;
+        color: #38bdf8;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>Event Countdown</h1>
+
+        <input type="datetime-local" id="eventDate" placeholder="Select Event Date">
+
+        <button onclick="showRemainingTime()">Remaining Time</button>
+
+        <div class="result">
+            <p>Remaining Days: <span id="days">0</span></p>
+            <p>Remaining Hours: <span id="hours">0</span></p>
+            <p>Remaining Minutes: <span id="minutes">0</span></p>
+            <p>Remaining Seconds: <span id="seconds">0</span></p>
+        </div>
+    </div>
+</body>
+<script>
+    let timer;
+
+    function showRemainingTime() {
+
+        let eventDate = document.getElementById("eventDate").value;
+
+        if (eventDate === "") {
+            alert("Please select an event date and time.");
+            return;
+        }
+
+        clearInterval(timer);
+
+        timer = setInterval(function () {
+
+            const now = new Date().getTime();
+            const eventTime = new Date(eventDate).getTime();
+
+            const difference = eventTime - now;
+
+            if (difference <= 0) {
+
+                clearInterval(timer);
+
+                document.getElementById("days").innerHTML = 0;
+                document.getElementById("hours").innerHTML = 0;
+                document.getElementById("minutes").innerHTML = 0;
+                document.getElementById("seconds").innerHTML = 0;
+
+                alert("Event Time Reached!");
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = hours;
+            document.getElementById("minutes").innerHTML = minutes;
+            document.getElementById("seconds").innerHTML = seconds;
+
+        }, 1000);
+
+    }
+</script>
+
+</html>

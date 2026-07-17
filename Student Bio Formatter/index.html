@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bio Formatter</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 650px;
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 22px;
+        padding: 35px;
+        color: white;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, .35);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 32px;
+        color: white;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        margin-bottom: 18px;
+        padding: 15px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .12);
+        color: white;
+        font-size: 16px;
+        transition: .3s;
+    }
+
+    input:focus,
+    textarea:focus {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, .35);
+    }
+
+    textarea {
+        height: 130px;
+        resize: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #d1d5db;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    button {
+        flex: 1;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: #3b82f6;
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    button:hover {
+        background: #2563eb;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, .45);
+    }
+
+    #output {
+        margin-top: 30px;
+        background: rgba(255, 255, 255, .10);
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+    #output h3 {
+        text-align: center;
+        color: #38bdf8;
+        margin-bottom: 20px;
+    }
+
+    #output p {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+        color: white;
+        gap: 15px;
+    }
+
+    #output p:last-child {
+        border-bottom: none;
+    }
+
+    #output strong {
+        color: #dbeafe;
+    }
+
+    @media(max-width:600px) {
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        .container {
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        #output p {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>Student Bio Formatter</h1>
+
+        <input type="text" id="name" placeholder="Student Full Name">
+
+        <input type="text" id="city" placeholder="City">
+
+        <textarea id="intro" placeholder="Short Introduction"></textarea>
+
+        <div class="buttons">
+            <button onclick="formatInfo()">Format Information</button>
+            <button onclick="checkName()">Check Name</button>
+        </div>
+
+        <div id="output"></div>
+    </div>
+</body>
+<script>
+    function formatInfo() {
+
+        let name = document.getElementById("name").value.trim();
+        let city = document.getElementById("city").value;
+        let intro = document.getElementById("intro").value;
+
+        // length
+        let nameLength = name.length;
+
+        // slice
+        let spaceIndex = name.indexOf(" ");
+        let firstName;
+
+        if (spaceIndex === -1) {
+            firstName = name;
+        } else {
+            firstName = name.slice(0, spaceIndex);
+        }
+
+        // toUpperCase
+        let upperName = name.toUpperCase();
+
+        // toLowerCase
+        let lowerCity = city.toLowerCase();
+
+        // replaceAll
+        let updatedIntro = intro.replaceAll("student", "developer");
+
+        // substring
+        let first20 = updatedIntro.substring(0, 20);
+
+        document.getElementById("output").innerHTML = `
+        <h3>Result</h3>
+
+        <p><strong>Clean Name:</strong> ${name}</p>
+
+        <p><strong>Name Length:</strong> ${nameLength}</p>
+
+        <p><strong>First Name:</strong> ${firstName}</p>
+
+        <p><strong>Uppercase Name:</strong> ${upperName}</p>
+
+        <p><strong>City:</strong> ${lowerCity}</p>
+
+        <p><strong>Updated Introduction:</strong> ${updatedIntro}</p>
+
+        <p><strong>First 20 Characters:</strong> ${first20}</p>
+    `;
+    }
+
+    function checkName() {
+
+        let name = document.getElementById("name").value.trim();
+
+        if (name.indexOf("Bilal") !== -1) {
+            alert("Bilal is present in the name.");
+        } else {
+            alert("Bilal is not present.");
+        }
+
+    }
+</script>
+
+</html>

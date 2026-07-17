@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Countdown & Duration Calculator</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 22px;
+        padding: 35px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, .35);
+        color: white;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 30px;
+        color: white;
+    }
+
+    label {
+        display: block;
+        margin: 18px 0 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #dbeafe;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .12);
+        color: white;
+        font-size: 16px;
+        transition: .3s;
+    }
+
+    input:focus {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, .3);
+    }
+
+    button {
+        width: 100%;
+        margin-top: 28px;
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: #3b82f6;
+        color: white;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    button:hover {
+        background: #2563eb;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(37, 99, 235, .45);
+    }
+
+    #result {
+        margin-top: 30px;
+        background: rgba(255, 255, 255, .10);
+        border-radius: 16px;
+        padding: 22px;
+        line-height: 2;
+        color: white;
+    }
+
+    #result h2 {
+        text-align: center;
+        margin-bottom: 18px;
+        color: #38bdf8;
+    }
+
+    #result p {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    #result p:last-child {
+        border-bottom: none;
+    }
+
+    #result strong {
+        color: #e2e8f0;
+    }
+
+    #result h3 {
+        text-align: center;
+        color: #fbbf24;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <h1>Event Countdown & Duration Calculator</h1>
+
+        <label>Today's Date</label>
+        <input type="date" id="todayDate">
+
+        <label>Event Date</label>
+        <input type="date" id="eventDate">
+
+        <button onclick="calculateTime()">
+            Calculate Remaining Time
+        </button>
+
+        <div id="result"></div>
+    </div>
+</body>
+<script>
+    function calculateTime() {
+
+        const todayInput = document.getElementById("todayDate").value;
+        const eventInput = document.getElementById("eventDate").value;
+
+        if (todayInput === "" || eventInput === "") {
+            document.getElementById("result").innerHTML =
+                "<h3>Please select both dates.</h3>";
+            return;
+        }
+
+        // Convert into Date objects
+        const today = new Date(todayInput);
+        const event = new Date(eventInput);
+
+        // Convert into milliseconds
+        const todayMilliseconds = today.getTime();
+        const eventMilliseconds = event.getTime();
+
+        // Difference in milliseconds
+        const difference = eventMilliseconds - todayMilliseconds;
+
+        if (difference < 0) {
+            document.getElementById("result").innerHTML =
+                "<h3>The event date has already passed.</h3>";
+            return;
+        }
+
+        // Conversions
+        const milliseconds = difference;
+        const seconds = difference / 1000;
+        const minutes = seconds / 60;
+        const hours = minutes / 60;
+        const days = hours / 24;
+        const months = days / 30.44;     // Approximate
+        const years = days / 365.25;     // Approximate
+
+        document.getElementById("result").innerHTML = `
+        <h2>Remaining Time</h2>
+        <p><strong>Milliseconds:</strong> ${milliseconds.toFixed(0)}</p>
+        <p><strong>Seconds:</strong> ${seconds.toFixed(2)}</p>
+        <p><strong>Minutes:</strong> ${minutes.toFixed(2)}</p>
+        <p><strong>Hours:</strong> ${hours.toFixed(2)}</p>
+        <p><strong>Days:</strong> ${days.toFixed(2)}</p>
+        <p><strong>Months (Approx.):</strong> ${months.toFixed(2)}</p>
+        <p><strong>Years (Approx.):</strong> ${years.toFixed(2)}</p>
+    `;
+    }
+</script>
+
+</html>

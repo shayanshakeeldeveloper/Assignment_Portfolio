@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Garage Registry</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a, #1e3a8a);
+        min-height: 100vh;
+        color: white;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 42px;
+        margin-bottom: 8px;
+    }
+
+    body>p {
+        text-align: center;
+        color: #cbd5e1;
+        margin-bottom: 35px;
+    }
+
+    .intake {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+
+    .intake-fields {
+        width: 100%;
+        max-width: 1100px;
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .15);
+        border-radius: 20px;
+        padding: 25px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+    }
+
+    input {
+        padding: 14px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .12);
+        color: white;
+        font-size: 15px;
+    }
+
+    input::placeholder {
+        color: #d1d5db;
+    }
+
+    input:focus {
+        background: rgba(255, 255, 255, .18);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, .35);
+    }
+
+    button {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    button:hover {
+        background: #2563eb;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(37, 99, 235, .45);
+    }
+
+    #cars_list {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .car-card {
+        background: rgba(255, 255, 255, .08);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 18px;
+        overflow: hidden;
+        transition: .35s;
+    }
+
+    .car-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, .35);
+    }
+
+    .thumb-wrap {
+        height: 210px;
+        overflow: hidden;
+    }
+
+    .thumb-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .4s;
+    }
+
+    .car-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .info {
+        padding: 20px;
+    }
+
+    .name {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .plate {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 30px;
+        background: #2563eb;
+        font-size: 15px;
+    }
+
+    .label {
+        font-weight: bold;
+    }
+
+    .empty-state {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 40px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .08);
+        color: #cbd5e1;
+    }
+</style>
+
+<body>
+    <h1>🏎 Luxury Garage Registry</h1>
+    <p>Add and manage your premium car collection.</p>
+
+    <div class="intake">
+        <div class="intake-fields">
+            <input type="text" placeholder="Car Name" id="car_name">
+            <input type="text" placeholder="Owner Name" id="owner_name">
+            <input type="url" placeholder="Thumbnail URL" id="car_img">
+            <button id="addCarBtn">Add Car</button>
+        </div>
+    </div>
+
+    <div id="cars_list"></div>
+</body>
+<script>
+    let cars_list = document.getElementById("cars_list")
+    let car_name = document.getElementById("car_name")
+    let owner_name = document.getElementById("owner_name")
+    let car_img = document.getElementById("car_img")
+    let add_car_btn = document.getElementById("addCarBtn")
+
+    let cars = [{
+        thumbnail: "https://cdn.mos.cms.futurecdn.net/Drifb4WGUoCj2gVUo2BQnG.jpg",
+        name: "BMW M5", ownerName: "Ali"
+    },
+    {
+        thumbnail: "https://hips.hearstapps.com/hmg-prod/images/2025-porsche-911-carrera-t-103-69371b6c2a013.jpg",
+        name: "POrsche 911", ownerName: "Shayan"
+    }
+    ]
+
+    let renderCars = () => {
+        cars_list.innerHTML = ""
+
+        if (cars.length === 0) {
+            cars_list.innerHTML = `<div class="empty-state">No cars registered yet — add one above</div>`
+            return
+        }
+
+        cars.forEach((data) => {
+            let card = `<div class="car-card">
+                    <div class="thumb-wrap">
+                        <img src="${data.thumbnail}" alt="${data.name}" onerror="this.src='https://placehold.co/240x150/1e222a/8b92a0?text=No+Image'">
+                    </div>
+                    <div class="info">
+                        <h2 class="name">Car Name: ${data.name}</h2>
+                        <span class="plate"><span class="label">Owner: </span>${data.ownerName}</span>
+                    </div>
+                </div>`
+            cars_list.innerHTML += card
+        })
+    }
+    renderCars()
+
+    let addCar = () => {
+        if (!car_name.value.trim() || !owner_name.value.trim()) return
+
+        let carObj = {
+            thumbnail: car_img.value || "https://placehold.co/240x150/1e222a/8b92a0?text=No+Image",
+            name: car_name.value,
+            ownerName: owner_name.value,
+            color: "red"
+        }
+        cars.push(carObj)
+        renderCars()
+
+        car_name.value = ""
+        owner_name.value = ""
+        car_img.value = ""
+        car_name.focus()
+    }
+    add_car_btn.addEventListener("click", addCar)
+</script>
+
+</html>

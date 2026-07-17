@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If Else Questions Assignment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+
+        font-family: Poppins, sans-serif;
+
+        background: linear-gradient(135deg, #050816, #0f172a, #111827);
+
+        color: white;
+
+        padding: 60px 20px;
+
+    }
+
+    .container {
+
+        max-width: 1100px;
+
+        margin: auto;
+
+    }
+
+    h1 {
+
+        text-align: center;
+
+        font-size: 42px;
+
+        margin-bottom: 40px;
+
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+
+        --webkit-background-clip: text;
+
+        -webkit-text-fill-color: white;
+
+    }
+
+    .grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+        gap: 25px;
+
+    }
+
+    .card {
+
+        background: rgba(255, 255, 255, .06);
+
+        backdrop-filter: blur(18px);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        border-radius: 22px;
+
+        padding: 25px;
+
+        transition: .35s;
+
+    }
+
+    .card:hover {
+
+        transform: translateY(-8px);
+
+        border-color: #3b82f6;
+
+        box-shadow: 0 20px 40px rgba(37, 99, 235, .25);
+
+    }
+
+    .card i {
+
+        font-size: 40px;
+
+        color: #60a5fa;
+
+        margin-bottom: 15px;
+
+        display: block;
+
+    }
+
+    .card h3 {
+
+        margin-bottom: 10px;
+
+        font-size: 22px;
+
+    }
+
+    .card p {
+
+        line-height: 1.8;
+
+        color: #cbd5e1;
+
+    }
+
+    .note {
+
+        margin-top: 40px;
+
+        padding: 25px;
+
+        border-radius: 18px;
+
+        background: rgba(59, 130, 246, .1);
+
+        border-left: 5px solid #3b82f6;
+
+    }
+
+    .note h2 {
+
+        margin-bottom: 10px;
+
+        font-size: 22px;
+
+    }
+
+    .note p {
+
+        color: #cbd5e1;
+
+        line-height: 1.8;
+
+    }
+</style>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+
+            <i class="ri-git-branch-line"></i>
+
+            If Else Questions Assignment
+
+        </h1>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <i class="ri-hashtag"></i>
+
+                <h3>Questions Included</h3>
+
+                <p>
+
+                    14 JavaScript If Else practice questions.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="ri-code-box-line"></i>
+
+                <h3>Concepts</h3>
+
+                <p>
+
+                    If
+
+                    Else
+
+                    Comparison Operators
+
+                    Logical Operators
+
+                    Conditions
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="ri-lightbulb-line"></i>
+
+                <h3>Practice</h3>
+
+                <p>
+
+                    Even Odd
+
+                    Positive Negative
+
+                    Login
+
+                    Triangle
+
+                    Shopping Cart
+
+                    Battery
+
+                    Speed Fine
+
+                    Electric Bill
+
+                    and more...
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="ri-terminal-box-line"></i>
+
+                <h3>Output</h3>
+
+                <p>
+
+                    Open Browser Developer Tools
+
+                    ↓
+
+                    Console
+
+                    to view every answer.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="note">
+
+            <h2>
+
+                💻 Console Instructions
+
+            </h2>
+
+            <p>
+
+                This assignment prints all outputs in the browser Console.
+
+                Press <b>F12</b> or <b>Ctrl + Shift + I</b>, then open the <b>Console</b> tab to see the results of
+                every question.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+<script>
+    // Q1 — Even or Odd
+    // Given a number, check if it is even or odd.
+    // Expected output: "7 is Odd"
+    let number = 7
+    if (number % 2 === 0) {
+        console.log(number + "is Even")
+    }
+    else {
+        console.log(number + "is Odd")
+    }
+
+    // Q2 — Positive, Negative or Zero
+    // Check if a number is positive, negative, or zero.
+    // Expected output: "Negative number"
+    let number2 = -5
+    if (number2 > 0) {
+        console.log("Positive Number")
+    }
+    if (number2 < 0) {
+        console.log("Negative Number")
+    }
+    else {
+        console.log("Zero")
+    }
+
+    // Q3 — Biggest of Two Numbers
+    // Find which number is bigger. If equal, say so.
+    // Expected output: "b is bigger"
+    let a = 15
+    let b = 20
+    if (a > b) {
+        console.log("a is Biggest")
+    }
+    else {
+        console.log("b is Biggest")
+    }
+
+
+    // Q4 — Pass or Fail
+    // Passing marks is 40.
+    // Expected output: "Failed"
+    let marks = 35
+    if (marks > 40) {
+        console.log("Passed")
+    }
+    else {
+        console.log("Failed")
+    }
+
+    // Q5 — Child, Teen or Adult
+    // 0-12 = Child
+    // 13-17 = Teenager
+    // 18+  = Adult
+    // Expected output: "Teenager"
+    let age = 14
+    if (age > 0 & age < 12) {
+        console.log("Child")
+    }
+    if (age > 13 & age < 17) {
+        console.log("Teenager")
+    }
+    else {
+        console.log("Adult")
+    }
+
+    // Q6 — Hottest City
+    // Print which city has higher temperature.
+    // Expected output: "Lahore is hotter"
+    let karachi = 38
+    let lahore = 42
+    if (karachi > lahore) {
+        console.log("Karachi is Hotter City")
+    }
+    else {
+        console.log("Lahor is Hotter City")
+    }
+
+
+    // Q7 — Discount Check
+    // Bill 1000+ = 10% discount
+    // Bill 500+  = 5% discount
+    // Otherwise  = no discount
+    // Expected output: "5% discount applied"
+    let bill = 750
+    if (bill > 1000) {
+        console.log("10% Discount applied")
+    }
+    if (bill > 500) {
+        console.log("5% Discount applied")
+    }
+    else {
+        console.log("No Discount")
+    }
+
+    // Q8 — Battery Warning
+    // 100-50   = "Battery Good"
+    // 49-20   = "Battery Low, plug in soon"
+    // Below 20  = "Critical! Plug in now!"
+    // Expected output: "Critical! Plug in now!"
+    let battery = 18
+    if (battery > 50) {
+        console.log("Battery Good")
+    }
+    if (battery > 20) {
+        console.log("Battery Low, plug in soon")
+    }
+    else {
+        console.log("Critical! Plug in now!")
+    }
+
+    // Q9 — Weekday or Weekend
+    // 1-5 = "Weekday, go to school"
+    // 6-7 = "Weekend, enjoy!"
+    // else = "Invalid day"
+    // Expected output: "Weekend, enjoy!"
+    let day = 6
+    if (day > 1 & day < 5) {
+        console.log("Weekday, go to school")
+    }
+    if (day > 6 & day < 7) {
+        console.log("Weekend, enjoy!")
+    }
+    else {
+        console.log("Invalid day")
+    }
+
+    // Q10 — Speed Fine Calculator
+    // Under 60  = "Safe driving"
+    // 60 to 80  = "Slight overspeed, warning"
+    // 81 to 120  = "Fine: Rs 500"
+    // Above 120  = "Heavy fine: Rs 2000 + license cancelled"
+    // Expected output: "Fine: Rs 500"
+    let speed = 95
+    if (speed < 60) {
+        console.log("Safe driving")
+    }
+    if (speed < 80) {
+        console.log("Slight overspeed, warning")
+    }
+    if (speed < 120) {
+        console.log("Fine: Rs 500")
+    }
+    else {
+        console.log("Heavy fine: Rs 2000 + license cancelled")
+    }
+
+    // Q11 — Electricity Bill
+    // Units 0-100  = Rs 5 per unit
+    // Units 101-300 = Rs 10 per unit
+    // Units 301+  = Rs 20 per unit
+    // Print the total bill.
+    // Expected output: "Total bill: Rs 1500"
+    let units = 150
+
+    if (units <= 100) {
+        bill = units * 5
+    }
+    if (units <= 300) {
+        bill = units * 10
+    }
+    else {
+        bill = units * 20
+    }
+    console.log("Total bill: Rs " + bill)
+
+    // Q12 — Login Check
+    // Username must be "student" AND password must be "abc123"
+    // If username wrong = "Username not found"
+    // If password wrong = "Wrong password"
+    // If both correct = "Login successful!"
+
+    // Expected output: "Login successful!"
+
+    let username = "student"
+    let password = "abc123"
+
+    if (username !== "student") {
+        console.log("Username not found")
+    }
+    if (password !== "abc123") {
+        console.log("Wrong password")
+    }
+    else {
+        console.log("Login successful!")
+    }
+
+    // Q13 — Triangle Type
+    // All 3 sides equal = "Equilateral triangle"
+    // Any 2 sides equal = "Isosceles triangle"
+    // No sides equal    = "Scalene triangle"
+    // Expected output: "Isosceles triangle"
+    let side1 = 5
+    let side2 = 5
+    let side3 = 8
+
+    if (side1 === side2 & side2 === side3) {
+        console.log("Equilateral triangle")
+    }
+    if (
+        side1 === side2 ||
+        side1 === side3 ||
+        side2 === side3
+    ) {
+        console.log("Isosceles triangle")
+    }
+    else {
+        console.log("Scalene triangle")
+    }
+
+    // Q14 — Shopping Cart
+    // Items 10+ AND Member = true  → "20% discount"
+    // Items 10+ AND Member = false → "10% discount"
+    // Items below 10 AND Member = true → "5% discount"
+    // Items below 10 AND Member = false → "No discount"
+    // Expected output: "10% discount"
+
+    let items = 12
+    let isMember = false
+
+    if (items > 10 & isMember) {
+        console.log("20% discount")
+    }
+    if (items > 10 & !isMember) {
+        console.log("10% discount")
+    }
+    if (items < 10 & isMember) {
+        console.log("5% discount")
+    }
+    else {
+        console.log("No discount")
+    }
+</script>
+
+</html>
