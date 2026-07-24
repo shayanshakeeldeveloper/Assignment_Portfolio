@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple E-commerce Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4f7ff, #eef3ff);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 30px;
+            font-size: 40px;
+        }
+
+        h2 {
+            margin: 30px 0 20px;
+            color: #333;
+        }
+
+        #products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, .25);
+        }
+
+        .product-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-card h4 {
+            color: #222;
+            margin-bottom: 10px;
+            min-height: 50px;
+        }
+
+        .product-card p {
+            font-size: 20px;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            border: none;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .product-card .btn:first-of-type {
+            background: #2563eb;
+        }
+
+        .product-card .btn:first-of-type:hover {
+            background: #1d4ed8;
+        }
+
+        .product-card .btn:last-of-type {
+            background: #10b981;
+        }
+
+        .product-card .btn:last-of-type:hover {
+            background: #059669;
+        }
+
+        /* Cart */
+
+        #cart-list {
+            list-style: none;
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        #cart-list li {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #cart-list li:last-child {
+            border-bottom: none;
+        }
+
+        h3 {
+            margin-top: 20px;
+            font-size: 26px;
+            color: #2563eb;
+        }
+
+        /* Modal */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            backdrop-filter: blur(6px);
+            animation: fade .3s;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            width: 420px;
+            max-width: 90%;
+            background: #fff;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            position: relative;
+            animation: popup .3s;
+        }
+
+        @keyframes popup {
+            from {
+                transform: translateY(-40px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h3 {
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            margin: 10px 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            width: 35px;
+            height: 35px;
+            background: #ef4444;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            background: #dc2626;
+        }
+
+        /* Mobile */
+
+        @media(max-width:600px) {
+
+            body {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .product-card {
+                padding: 15px;
+            }
+
+            .product-card img {
+                width: 100px;
+                height: 100px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Simple Store</h1>
+
+    <!-- Products List -->
+    <h2>Products</h2>
+    <div id="products-container">Loading...</div>
+
+    <!-- Cart Section -->
+    <h2>Cart</h2>
+    <ul id="cart-list"></ul>
+    <h3>Total: $<span id="total-price">0</span></h3>
+
+    <!-- Product Details Modal (Popup) -->
+    <div id="details-modal" class="modal">
+        <div class="modal-content">
+            <!-- Correct HTML -->
+            <span id="close-modal-btn" class="close-btn">X</span>
+            <div id="modal-body">Loading details...</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
