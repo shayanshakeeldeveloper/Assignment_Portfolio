@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Game</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= START SCREEN ================= -->
+
+    <section id="start-screen">
+
+        <div class="start-card">
+
+            <h1>
+                <i class="fa-solid fa-dice"></i>
+                Dice Game
+            </h1>
+
+            <p>Enter player names to start the game.</p>
+
+            <!-- Player Inputs -->
+            <div id="player-inputs">
+
+                <input type="text" placeholder="Player 1 Name" class="player-input">
+
+                <input type="text" placeholder="Player 2 Name" class="player-input">
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="buttons">
+
+                <button id="add-player-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Add Player
+                </button>
+
+                <button id="start-game-btn">
+                    <i class="fa-solid fa-play"></i>
+                    Start Game
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= GAME SCREEN ================= -->
+
+    <section id="game-screen">
+
+        <!-- Heading -->
+        <div class="game-header">
+
+            <h1>
+                <i class="fa-solid fa-dice"></i>
+                Dice Game
+            </h1>
+
+            <h2 id="current-turn">
+                Current Turn :
+                <span>Player 1</span>
+            </h2>
+
+        </div>
+
+        <!-- Dice Area -->
+        <div class="dice-section">
+
+            <div id="dice-box">
+                1
+            </div>
+
+            <button id="roll-btn">
+                <i class="fa-solid fa-dice"></i>
+                Roll Dice
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+        <!-- Player Cards -->
+        <div id="players-container">
+
+            <!-- Cards will come from JavaScript -->
+
+        </div>
+
+    </section>
+
+    <!-- ================= WINNER POPUP ================= -->
+
+    <div id="winner-popup">
+
+        <div class="popup">
+
+            <i class="fa-solid fa-trophy"></i>
+
+            <h2 id="winner-name">
+                Winner
+            </h2>
+
+            <p id="winner-score">
+                Score : 50
+            </p>
+
+            <button id="play-again-btn">
+                <i class="fa-solid fa-rotate-right"></i>
+                Play Again
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
